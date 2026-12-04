@@ -241,7 +241,7 @@ var V={
 };
 var vid=document.getElementById("vid"),scr=document.getElementById("screen"),tag=document.getElementById("tag");
 function play(k,label){
-  vid.src=V[k];vid.poster=document.querySelector('.tab[data-k="'+k+'"] img').src;
+  vid.src=encodeURI(V[k]);vid.poster=document.querySelector('.tab[data-k="'+k+'"] img').src;
   tag.textContent=label;
   var p=vid.play();if(p&&p.catch)p.catch(function(){scr.classList.add("paused")});
 }
